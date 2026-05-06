@@ -1,0 +1,10 @@
+[project]
+name = "ctu-exams"
+version = "0.1.0"
+description = "Build archived CTU exam PDFs from Moodle question-bank XML exports."
+requires-python = ">=3.11"
+dependencies = []
+license = "MIT"
+
+[tool.uv]
+package = false

@@ -1,0 +1,43 @@
+# Local configuration
+/archive-config.json
+
+# Real semester Moodle exports and generated archive outputs
+[0-9][0-9][0-9][0-9]HK[1-3]/
+build/
+
+# Python and uv local state
+__pycache__/
+*.py[cod]
+.venv/
+.uv-cache/
+.uv-python/
+
+# LaTeX build products
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.nav
+*.out
+*.run.xml
+*.snm
+*.synctex.gz
+*.toc
+*.xdv
+
+# Local previews and binary samples
+preview-page*.png
+sample-exam.*
+
+# Legacy local templates not used by the current generator
+ctu-exam-template.tex
+ctu-solution-template.tex
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

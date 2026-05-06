@@ -1,0 +1,202 @@
+\documentclass[10pt,a4paper]{article}
+
+%% packages
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\usepackage{a4wide,graphicx,xcolor,verbatim,url,fancyvrb,xargs,amsmath,amssymb,booktabs,longtable,textcomp,eurosym,latexsym,fancyhdr,ifthen}
+\usepackage[export]{adjustbox}
+% \usepackage{multicol}
+
+%% new environments
+\newenvironment{question}{
+\item}{}
+\newenvironment{solution}{\comment}{\endcomment}
+\newenvironment{answerlist}{\renewcommand{\labelenumii}{(\alph{enumii})}
+\begin{enumerate}}{
+\end{enumerate}}
+% \newenvironment{answerlist}{\renewcommand{\labelenumii}{(\alph{enumii})}\begin{multicols}{2}\begin{enumerate}}{\end{enumerate}\end{multicols}}
+
+%% Sweave style
+\DefineVerbatimEnvironment{Sinput}{Verbatim}{fontshape=sl}
+\DefineVerbatimEnvironment{Soutput}{Verbatim}{}
+\DefineVerbatimEnvironment{Scode}{Verbatim}{fontshape=sl}
+\newenvironment{Schunk}{}{}
+\setkeys{Gin}{keepaspectratio}
+
+%% paragraphs
+\setlength{\parskip}{0.7ex plus0.1ex minus0.1ex}
+\setlength{\parindent}{0em}
+
+%% compatibility with pandoc
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\setkeys{Gin}{keepaspectratio}
+
+\newcommand{\extext}[1]{\textbf{\large #1}}
+\newcommandx{\exmchoice}[9][2=-,3=-,4=-,5=-,6=-,7=-,8=-,9=-]{%
+  \mbox{(a) \,\, \framebox[8mm]{\rule[-1mm]{0mm}{5mm} \hspace*{-1.6mm} \extext{#1}} \hspace*{2mm}}%
+  \if #2- \else \mbox{(b) \,\, \framebox[8mm]{\rule[-1mm]{0mm}{5mm} \hspace*{-1.6mm} \extext{#2}} \hspace*{2mm}} \fi%
+  \if #3- \else \mbox{(c) \,\, \framebox[8mm]{\rule[-1mm]{0mm}{5mm} \hspace*{-1.6mm} \extext{#3}} \hspace*{2mm}} \fi%
+  \if #4- \else \mbox{(d) \,\, \framebox[8mm]{\rule[-1mm]{0mm}{5mm} \hspace*{-1.6mm} \extext{#4}} \hspace*{2mm}} \fi%
+  \if #5- \else \mbox{(e) \,\, \framebox[8mm]{\rule[-1mm]{0mm}{5mm} \hspace*{-1.6mm} \extext{#5}} \hspace*{2mm}} \fi%
+  \if #6- \else \mbox{(f) \,\, \framebox[8mm]{\rule[-1mm]{0mm}{5mm} \hspace*{-1.6mm} \extext{#6}} \hspace*{2mm}} \fi%
+  \if #7- \else \mbox{(g) \,\, \framebox[8mm]{\rule[-1mm]{0mm}{5mm} \hspace*{-1.6mm} \extext{#7}} \hspace*{2mm}} \fi%
+  \if #8- \else \mbox{(h) \,\, \framebox[8mm]{\rule[-1mm]{0mm}{5mm} \hspace*{-1.6mm} \extext{#8}} \hspace*{2mm}} \fi%
+  \if #9- \else \mbox{(i) \,\, \framebox[8mm]{\rule[-1mm]{0mm}{5mm} \hspace*{-1.6mm} \extext{#9}} \hspace*{2mm}} \fi%
+}
+\newcommandx{\exclozechoice}[9][2=-,3=-,4=-,5=-,6=-,7=-,8=-,9=-]{\setcounter{enumiii}{1}%
+  \mbox{\roman{enumiii}. \, \framebox[8mm]{\rule[-1mm]{0mm}{5mm} \hspace*{-1.6mm} \extext{#1}} \hspace*{2mm}\stepcounter{enumiii}}%
+  \if #2- \else \mbox{\roman{enumiii}. \, \framebox[8mm]{\rule[-1mm]{0mm}{5mm} \hspace*{-1.6mm} \extext{#2}} \hspace*{2mm}\stepcounter{enumiii}} \fi%
+  \if #3- \else \mbox{\roman{enumiii}. \, \framebox[8mm]{\rule[-1mm]{0mm}{5mm} \hspace*{-1.6mm} \extext{#3}} \hspace*{2mm}\stepcounter{enumiii}} \fi%
+  \if #4- \else \mbox{\roman{enumiii}. \, \framebox[8mm]{\rule[-1mm]{0mm}{5mm} \hspace*{-1.6mm} \extext{#4}} \hspace*{2mm}\stepcounter{enumiii}} \fi%
+  \if #5- \else \mbox{\roman{enumiii}. \, \framebox[8mm]{\rule[-1mm]{0mm}{5mm} \hspace*{-1.6mm} \extext{#5}} \hspace*{2mm}\stepcounter{enumiii}} \fi%
+  \if #6- \else \mbox{\roman{enumiii}. \, \framebox[8mm]{\rule[-1mm]{0mm}{5mm} \hspace*{-1.6mm} \extext{#6}} \hspace*{2mm}\stepcounter{enumiii}} \fi%
+  \if #7- \else \mbox{\roman{enumiii}. \, \framebox[8mm]{\rule[-1mm]{0mm}{5mm} \hspace*{-1.6mm} \extext{#7}} \hspace*{2mm}\stepcounter{enumiii}} \fi%
+  \if #8- \else \mbox{\roman{enumiii}. \, \framebox[8mm]{\rule[-1mm]{0mm}{5mm} \hspace*{-1.6mm} \extext{#8}} \hspace*{2mm}\stepcounter{enumiii}} \fi%
+  \if #9- \else \mbox{\roman{enumiii}. \, \framebox[8mm]{\rule[-1mm]{0mm}{5mm} \hspace*{-1.6mm} \extext{#9}} \hspace*{2mm}} \fi%
+}
+\newcommand{\exnum}[9]{%
+  \mbox{\framebox[8mm]{\rule[-1mm]{0mm}{5mm} \hspace*{-1.6mm} \extext{#1}}}%
+  \mbox{\framebox[8mm]{\rule[-1mm]{0mm}{5mm} \hspace*{-1.6mm} \extext{#2}}}%
+  \mbox{\framebox[8mm]{\rule[-1mm]{0mm}{5mm} \hspace*{-1.6mm} \extext{#3}}}%
+  \mbox{\framebox[8mm]{\rule[-1mm]{0mm}{5mm} \hspace*{-1.6mm} \extext{#4}}}%
+  \mbox{\framebox[8mm]{\rule[-1mm]{0mm}{5mm} \hspace*{-1.6mm} \extext{#5}}}%
+  \mbox{\framebox[8mm]{\rule[-1mm]{0mm}{5mm} \hspace*{-1.6mm} \extext{#6}}}%
+  \mbox{ \makebox[3mm]{\rule[-1mm]{0mm}{5mm} \hspace*{-2mm}.}}%
+  \mbox{\framebox[8mm]{\rule[-1mm]{0mm}{5mm} \hspace*{-1.6mm} \extext{#7}}}%
+  \mbox{\framebox[8mm]{\rule[-1mm]{0mm}{5mm} \hspace*{-1.6mm} \extext{#8}}}%
+  \mbox{\framebox[8mm]{\rule[-1mm]{0mm}{5mm} \hspace*{-1.6mm} \extext{#9}}}%
+}
+\newcommand{\exstring}[1]{%
+  \mbox{\framebox[0.9\textwidth][l]{\rule[-1mm]{0mm}{5mm} \hspace*{-1.6mm} \extext{#1}} \hspace*{2mm}}%
+}
+
+%% new commands
+\makeatletter
+\newcommand{\ID}[1]{\def\@ID{#1}}
+\newcommand{\Date}[1]{\def\@Date{#1}}
+\newcommand{\Semester}[1]{\def\@Semester{#1}}
+\newcommand{\Year}[1]{\def\@Year{#1}}
+\newcommand{\Course}[1]{\def\@Course{#1}}
+\newcommand{\Classes}[1]{\def\@Classes{#1}}
+\newcommand{\Time}[1]{\def\@Time{#1}}
+\newcommand{\MaxScore}[1]{\def\@MaxScore{#1}}
+\newcommand{\QuestionScore}[1]{\def\@QuestionScore{#1}}
+\newcommand{\OpenBook}[1]{\def\@OpenBook{#1}}
+\newcommand{\Instructor}[1]{\def\@Instructor{#1}}
+
+\ID{00001}
+\Date{DD/MM/YYYY}
+\Semester{X}
+\Year{20XX-20XX}
+\Course{Course Name (Code)}
+\Classes{Class Name}
+\Time{Time Limit}
+\MaxScore{Max Score}
+\QuestionScore{Question Score}
+\OpenBook{TRUE or FALSE}
+\Instructor{Instructor Name}
+
+%% \exinput{header}
+
+\newcommand{\myID}{\@ID}
+\newcommand{\myDate}{\@Date}
+\newcommand{\mySemester}{\@Semester}
+\newcommand{\myYear}{\@Year}
+\newcommand{\myCourse}{\@Course}
+\newcommand{\myClasses}{\@Classes}
+\newcommand{\myTime}{\@Time}
+\newcommand{\myMaxScore}{\@MaxScore}
+\newcommand{\myQuestionScore}{\@QuestionScore}
+\newcommand{\myOpenBook}{\@OpenBook}
+\newcommand{\myInstructor}{\@Instructor}
+\makeatother
+
+%% headings
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[L]{Đề số~\myID}
+\fancyfoot[R]{Trang \thepage\ /~\pageref{LastPage}}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\begin{document}
+
+\begin{center}
+  \textbf{\large{ĐẠI HỌC CẦN THƠ}}\\
+  \textbf{\large{TRƯỜNG CÔNG NGHỆ THÔNG TIN VÀ TRUYỀN THÔNG}}\\
+  \textbf{\large{KHOA CÔNG NGHỆ THÔNG TIN}}\\
+  \vspace{0.2cm}
+  \rule{5cm}{0.4pt}\\
+  \vspace{0.2cm}
+  \textbf{\large{ĐỀ THI KẾT THÚC HỌC KỲ}}\\
+  \textbf{\large{HỌC KỲ {\mySemester}, NĂM HỌC {\myYear}}}\\
+\end{center}
+
+\vspace{1cm}
+
+\begin{flushleft}
+  – \textbf{Học phần:} {\myCourse}\\
+  – \textbf{Lớp học phần:} {\myClasses}\\
+  – \textbf{Thời gian làm bài:} {\myTime} (không kể thời gian phát đề)\\
+  – \textbf{Đề thi số:} \myID\\
+  – \textbf{Lưu ý:}\\
+  \ifthenelse{\equal{\myOpenBook}{TRUE}}{
+  \hspace{0.5cm} 1. Sinh viên được phép sử dụng tài liệu.\\
+  }{\ifthenelse{\equal{\myOpenBook}{FALSE}}{
+  \hspace{0.5cm} 1. Sinh viên \textit{không} được phép sử dụng tài liệu.\\
+  }{
+  \hspace{0.5cm} 1. Chưa cấu hình thông tin sử dụng tài liệu.\\
+  }}
+  \hspace{0.5cm} 2. Các câu hỏi sau đây đều có cùng điểm số ({\myQuestionScore} \textit{điểm}).\\
+  \hspace{0.5cm} 3. Điểm tối đa của bài thi là {\myMaxScore} \textit{điểm}.\\
+  – \textbf{Nội dung đề thi:}\\
+\end{flushleft}
+
+\begin{enumerate}
+
+    %% \exinput{exercises}
+
+\end{enumerate}
+
+\vspace{1cm}
+
+\begin{center}
+  \textbf{--- Hết ---}\\
+  \textit{Cán bộ coi thi không được giải thích gì thêm.}
+\end{center}
+
+\newpage
+\begin{flushleft}
+  – \textbf{Đáp án đề thi:}\\
+\end{flushleft}
+
+%% \exinput{questionnaire}
+
+\vspace{0.5cm}
+
+\begin{minipage}[t]{0.48\textwidth}
+  \begin{flushleft}
+    \begin{center}
+      \textbf{KHOA CNTT}\\
+      (Ký và ghi rõ họ tên)
+    \end{center}
+  \end{flushleft}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+  \begin{flushright}
+    \begin{center}
+      Cần Thơ, ngày \myDate\\
+      \textbf{GIẢNG VIÊN RA ĐỀ THI}\\
+      (Ký và ghi rõ họ tên)\\
+
+      \vspace{2cm}
+
+      \textbf{\myInstructor}
+    \end{center}
+  \end{flushright}
+\end{minipage}
+~\label{LastPage}
+
+\end{document}

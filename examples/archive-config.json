@@ -1,0 +1,27 @@
+{
+  "defaults": {
+    "id": "01",
+    "date": "DD/MM/YYYY",
+    "course": "Demo Web Basics (DEMO101)",
+    "classes": "DEMO101-01",
+    "time": "30 minutes",
+    "max_score": "2.0",
+    "question_score": "1.0",
+    "open_book": "FALSE",
+    "instructor": "Instructor Name",
+    "semester": "X",
+    "year": "20XX-20XX"
+  },
+  "courses": {
+    "DEMO101": {
+      "course": "Demo Web Basics (DEMO101)",
+      "classes": "DEMO101-01"
+    }
+  },
+  "rendering": {
+    "question_image_width": "0.65\\linewidth",
+    "question_image_height": "0.32\\textheight",
+    "answer_image_width": "0.52\\linewidth",
+    "answer_image_height": "0.24\\textheight"
+  }
+}

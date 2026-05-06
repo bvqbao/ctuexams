@@ -1,0 +1,32 @@
+{
+  "defaults": {
+    "id": "...",
+    "date": "DD/MM/YYYY",
+    "course": "Course Name (Code)",
+    "classes": "Class Name",
+    "time": "Time Limit",
+    "max_score": "...",
+    "question_score": "...",
+    "open_book": "FALSE",
+    "instructor": "Instructor Name"
+  },
+  "courses": {
+    "COURSECODE": {
+      "course": "Course Name (COURSECODE)",
+      "id": "01",
+      "date": "DD/MM/YYYY",
+      "classes": "Class Name",
+      "time": "Time Limit",
+      "max_score": "...",
+      "question_score": "...",
+      "open_book": "FALSE",
+      "instructor": "Instructor Name"
+    }
+  },
+  "rendering": {
+    "question_image_width": "0.65\\linewidth",
+    "question_image_height": "0.32\\textheight",
+    "answer_image_width": "0.52\\linewidth",
+    "answer_image_height": "0.24\\textheight"
+  }
+}
